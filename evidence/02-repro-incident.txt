@@ -1,0 +1,28 @@
+=== BUOC 1: Anh Minh dat lich le Phong Sen 29/03/2027 09:00-10:00 ===
+{ status: 201, body: { ok: true } }
+=== BUOC 2: Chi Ha dat lich lap Phong Sen tu 22/03/2027 (4 tuan) 09:00-10:00 ===
+{
+  status: 201,
+  body: {
+    ok: true,
+    createdCount: 4,
+    seriesId: '45595eac-c6b0-4de3-8dbc-aae86d210a87',
+    dates: [ '2027-03-22', '2027-03-29', '2027-04-05', '2027-04-12' ]
+  }
+}
+=== GET /api/rooms?date=2027-03-29 (Phong Sen) ===
+{
+  "id": 1,
+  "name": "Phòng Sen",
+  "capacity": 6,
+  "bookedSlots": [
+    {
+      "startTime": "09:00",
+      "endTime": "10:00"
+    },
+    {
+      "startTime": "09:00",
+      "endTime": "10:00"
+    }
+  ]
+}

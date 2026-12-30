@@ -1,0 +1,87 @@
+
+> test
+> node --test
+
+▶ Booking API
+  ✔ creates a single booking and reflects it in bookings and room availability (7.336875ms)
+  ✔ rejects invalid booking payloads with 400 (6.558833ms)
+  ✔ rejects overlapping bookings in the same room but allows adjacent slots and other rooms (6.116416ms)
+  ✔ handles weekly recurring bookings and validation (2.463334ms)
+  ✖ detects partial conflicts on later weeks in a weekly series and skips them only when confirmed (2.28975ms)
+  ✖ detects partial conflict when only the first week of a weekly series is busy (3.729ms)
+  ✔ cancels a booking by status and frees the slot for re-booking (3.253042ms)
+  ✔ cancels following occurrences in a weekly series (2.180166ms)
+  ✔ returns 404 when cancelling a non-existent booking (0.630791ms)
+  ✔ (1) allows cancelling a booking that starts in the future (3.070042ms)
+  ✔ (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (3.799834ms)
+  ✔ (3) cancelling following occurrences only cancels unstarted occurrences (2.366083ms)
+  ✔ returns 404 when rescheduling a non-existent booking (0.496292ms)
+  ✔ rejects invalid time ranges when rescheduling with 400 (2.745875ms)
+  ✔ rejects rescheduling a cancelled booking with 409 and keeps original times (2.452208ms)
+  ✔ rejects rescheduling a past or ongoing booking with 409 and keeps original times (2.828333ms)
+✖ Booking API (133.5215ms)
+▶ date helpers
+  ✔ formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (0.691833ms)
+  ✔ formatDateVN handles empty or non-ISO values gracefully (0.056583ms)
+  ✔ addDaysISO adds days across month and year boundaries (0.768208ms)
+  ✔ generateWeeklyDates returns weekly ISO dates for the given week count (0.352208ms)
+  ✔ isBookingNotStarted checks future date and same-day start time (0.068792ms)
+  ✔ isValidTimeRange validates HH:MM format and endTime > startTime (0.077042ms)
+  ✔ reads the current time as Vietnam time on any machine (0.08ms)
+✔ date helpers (2.62425ms)
+▶ Booking API safety
+  ✔ answers 400 and stays alive on broken JSON (5.497459ms)
+  ✔ rejects a title made of spaces only (1.669375ms)
+  ✔ rejects a date that does not exist (1.094958ms)
+  ✔ rejects a room that does not exist (0.98325ms)
+  ✔ moves a booking to a free time (6.0275ms)
+  ✔ refuses to move a booking onto another one (5.710625ms)
+✔ Booking API safety (102.752125ms)
+ℹ tests 29
+ℹ suites 3
+ℹ pass 27
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.786167
+
+✖ failing tests:
+
+test at tests/booking.api.test.js:218:3
+✖ detects partial conflicts on later weeks in a weekly series and skips them only when confirmed (2.28975ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///Users/boizi/Desktop/Code/AI%20DRIVEN/Session%2013/homework-session-13-bank/ex08/app/tests/booking.api.test.js:245:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/booking.api.test.js:272:3
+✖ detects partial conflict when only the first week of a weekly series is busy (3.729ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///Users/boizi/Desktop/Code/AI%20DRIVEN/Session%2013/homework-session-13-bank/ex08/app/tests/booking.api.test.js:300:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

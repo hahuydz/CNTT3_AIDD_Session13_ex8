@@ -1,0 +1,12 @@
+=== DAO THU TU - BUOC 1: Dat lich lap truoc (Phong Truc, tu 12/04/2027, 4 tuan, 09:00-10:00) ===
+{
+  status: 201,
+  body: {
+    ok: true,
+    createdCount: 4,
+    seriesId: 'cc6d9073-8f29-4b06-a87b-5b09f6c2f4ea',
+    dates: [ '2027-04-12', '2027-04-19', '2027-04-26', '2027-05-03' ]
+  }
+}
+=== DAO THU TU - BUOC 2: Dat lich le sau vao tuan 2 (Phong Truc, 19/04/2027, 09:00-10:00) ===
+{ status: 409, body: { error: 'Phòng đã có người đặt trong giờ này' } }
